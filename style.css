@@ -1,0 +1,180 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #16191d;
+  --muted: #6b7280;
+  --border: #e3e6ea;
+  --accent: #1f6f4a;
+  --ucl: #2f6fde;
+  --uel: #e08a00;
+  --rel: #d64545;
+  --win: #1f9d55;
+  --draw: #9aa1ab;
+  --loss: #d64545;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --surface: #1a1d22;
+    --text: #e8eaed;
+    --muted: #9aa1ab;
+    --border: #2b3038;
+    --accent: #4cc38a;
+    --ucl: #6b9bff;
+    --uel: #f0a830;
+    --rel: #f06b6b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.header { margin-bottom: 20px; }
+h1 { margin: 0; font-size: 1.6rem; }
+.subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tabs button span { font-weight: 600; font-size: 0.95rem; }
+.tabs button small { color: var(--muted); font-size: 0.75rem; }
+.tabs button:hover { border-color: var(--accent); }
+.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tabs button[aria-selected="true"] small { color: rgba(255, 255, 255, 0.8); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Table ---------- */
+
+.error {
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--rel);
+  border-radius: 8px;
+  color: var(--rel);
+  font-size: 0.9rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: 9px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+th.club, td.club { text-align: left; width: 100%; }
+td.club { font-weight: 500; }
+td.pos { color: var(--muted); width: 44px; }
+td.pts { font-weight: 700; }
+th.form, td.form { text-align: left; }
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+/* Qualification / relegation zones */
+tbody tr td.pos { box-shadow: inset 4px 0 0 transparent; }
+tbody tr.ucl td.pos { box-shadow: inset 4px 0 0 var(--ucl); }
+tbody tr.uel td.pos { box-shadow: inset 4px 0 0 var(--uel); }
+tbody tr.rel td.pos { box-shadow: inset 4px 0 0 var(--rel); }
+
+/* Form pills */
+.pill {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 3px;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+}
+.pill.w { background: var(--win); }
+.pill.d { background: var(--draw); }
+.pill.l { background: var(--loss); }
+
+.empty { padding: 24px; text-align: center; color: var(--muted); margin: 0; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.zone { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.zone.ucl { background: var(--ucl); }
+.zone.uel { background: var(--uel); }
+.zone.rel { background: var(--rel); }
+
+/* Hide less important columns on small screens */
+@media (max-width: 600px) {
+  th.wide, td.wide, th.form, td.form { display: none; }
+  .container { padding: 20px 10px; }
+}

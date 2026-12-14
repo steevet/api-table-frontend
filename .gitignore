@@ -1,0 +1,12 @@
+# Secrets: your API key lives here. Never commit it.
+.env
+
+# Virtual environment: rebuild it with pip instead of committing it.
+.venv/
+
+# Python's compiled cache files
+__pycache__/
+*.pyc
+
+# macOS folder metadata
+.DS_Store

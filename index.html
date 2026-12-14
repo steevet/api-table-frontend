@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>League Standings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>League Standings</h1>
+      <p class="subtitle" id="source"></p>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+
+    <div class="error" id="error" hidden></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="pos">#</th>
+            <th class="club">Club</th>
+            <th title="Played">P</th>
+            <th title="Won">W</th>
+            <th title="Drawn">D</th>
+            <th title="Lost">L</th>
+            <th class="wide" title="Goals for">GF</th>
+            <th class="wide" title="Goals against">GA</th>
+            <th title="Goal difference">GD</th>
+            <th class="pts" title="Points">Pts</th>
+            <th class="form">Form</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>Loading…</p>
+    </div>
+
+    <footer class="footer">
+      <div class="legend">
+        <span><i class="zone ucl"></i>Champions League</span>
+        <span><i class="zone uel"></i>Europa League</span>
+        <span><i class="zone rel"></i>Relegation</span>
+      </div>
+      <span id="updated"></span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
